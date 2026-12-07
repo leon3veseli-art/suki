@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For You</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: "Georgia", "Times New Roman", serif;
+    background: linear-gradient(160deg, #ffe3ec 0%, #ffd1e0 50%, #f9c6ea 100%);
+    color: #7a1f45;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+  }
+
+  /* ---------- Floating hearts ---------- */
+  .floating-hearts { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+  .floating-hearts span {
+    position: absolute;
+    bottom: -60px;
+    left: var(--x);
+    font-size: var(--s);
+    color: #ff5c8a;
+    opacity: 0;
+    animation: floatUp var(--d) linear infinite;
+    animation-delay: var(--delay);
+  }
+  @keyframes floatUp {
+    0%   { transform: translateY(0) rotate(-10deg); opacity: 0; }
+    10%  { opacity: .8; }
+    50%  { transform: translateY(-55vh) translateX(25px) rotate(10deg); }
+    100% { transform: translateY(-115vh) translateX(-20px) rotate(-10deg); opacity: 0; }
+  }
+
+  /* ---------- Main content ---------- */
+  main {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 900px;
+    padding: 40px 20px 0;
+    text-align: center;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 6vw, 3.4rem);
+    font-style: italic;
+    margin-bottom: 30px;
+    text-shadow: 2px 2px 0 #fff;
+  }
+
+  /* ---------- Beating CSS heart ---------- */
+  .big-heart {
+    position: relative;
+    width: 100px;
+    height: 90px;
+    margin: 0 auto 50px;
+    animation: beat 1.2s ease-in-out infinite;
+  }
+  .big-heart::before, .big-heart::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    width: 52px;
+    height: 80px;
+    background: #ff3d71;
+    border-radius: 50px 50px 0 0;
+    box-shadow: 0 0 25px rgba(255, 61, 113, .5);
+  }
+  .big-heart::before { left: 50px; transform: rotate(-45deg); transform-origin: 0 100%; }
+  .big-heart::after  { left: 0;    transform: rotate(45deg);  transform-origin: 100% 100%; }
+  @keyframes beat {
+    0%, 100% { transform: scale(1); }
+    15%      { transform: scale(1.2); }
+    30%      { transform: scale(1); }
+    45%      { transform: scale(1.15); }
+  }
+
+  /* ---------- Love card ---------- */
+  .card {
+    background: rgba(255, 255, 255, .8);
+    border: 3px solid #ffb3cb;
+    border-radius: 28px;
+    padding: 35px 28px;
+    box-shadow: 0 10px 30px rgba(255, 92, 138, .25);
+    max-width: 560px;
+    margin: 0 auto;
+  }
+  .card p { font-size: clamp(1.15rem, 3.5vw, 1.6rem); line-height: 1.7; }
+  .card .sign { margin-top: 20px; font-style: italic; font-size: 1.2rem; color: #ff3d71; }
+
+  /* ---------- Kittens ---------- */
+  .kittens {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    margin-top: 40px;
+  }
+  .kitty {
+    --fur: #fff0e0;
+    --edge: #e9b99b;
+    --scarf: #b79cff;
+    position: relative;
+    width: 130px;
+    height: 120px;
+    animation: bob 2.4s ease-in-out infinite;
+  }
+  .kitty.grey { --fur: #e8eaf2; --edge: #a7adc4; --scarf: #ff9ec4; animation-delay: -1.2s; }
+  @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+
+  .kitty .ear {
+    position: absolute; top: 0;
+    width: 36px; height: 40px;
+    background: var(--fur);
+    border: 3px solid var(--edge);
+    border-radius: 50% 50% 0 0 / 80% 80% 0 0;
+  }
+  .kitty .ear.l { left: 10px; transform: rotate(-15deg); }
+  .kitty .ear.r { right: 10px; transform: rotate(15deg); }
+  .kitty .ear::after {
+    content: ""; position: absolute; left: 8px; top: 12px;
+    width: 12px; height: 16px; background: #ffc2d4; border-radius: 50% 50% 0 0;
+  }
+  .kitty .face {
+    position: absolute; bottom: 0; left: 0;
+    width: 130px; height: 95px;
+    background: var(--fur);
+    border: 3px solid var(--edge);
+    border-radius: 50% 50% 46% 46%;
+    z-index: 1;
+  }
+  .kitty .eye {
+    position: absolute; top: 38px;
+    width: 11px; height: 14px; background: #4a2b3a; border-radius: 50%;
+    animation: blink 4s infinite;
+  }
+  .kitty .eye.l { left: 34px; } .kitty .eye.r { right: 34px; }
+  @keyframes blink { 0%,94%,100% { transform: scaleY(1); } 97% { transform: scaleY(.1); } }
+  .kitty .nose {
+    position: absolute; top: 54px; left: 50%; margin-left: -6px;
+    width: 12px; height: 8px; background: #ff8fb0; border-radius: 50%;
+  }
+  .kitty .cheek {
+    position: absolute; top: 56px; width: 16px; height: 10px;
+    background: #ffb3cb; border-radius: 50%; opacity: .7;
+  }
+  .kitty .cheek.l { left: 18px; } .kitty .cheek.r { right: 18px; }
+  .kitty .whisk {
+    position: absolute; top: 55px; width: 22px; height: 2px; background: var(--edge);
+  }
+  .kitty .whisk.l1 { left: -10px; transform: rotate(10deg); }
+  .kitty .whisk.l2 { left: -8px; top: 63px; transform: rotate(-8deg); }
+  .kitty .whisk.r1 { right: -10px; transform: rotate(-10deg); }
+  .kitty .whisk.r2 { right: -8px; top: 63px; transform: rotate(8deg); }
+  .kitty .scarf {
+    position: absolute; bottom: -8px; left: 22px;
+    width: 86px; height: 16px; background: var(--scarf);
+    border-radius: 10px; z-index: 2;
+  }
+  .kitty .scarf::after {
+    content: "♥"; position: absolute; right: 8px; top: 12px;
+    font-size: 18px; color: #ff3d71;
+  }
+
+  /* ---------- Flowers ---------- */
+  .garden {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 900px;
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-end;
+    margin-top: 10px;
+    padding: 0 10px;
+    height: 190px;
+  }
+  .flower {
+    position: relative;
+    width: 60px;
+    height: var(--h, 140px);
+    transform-origin: 50% 100%;
+    animation: sway 3.5s ease-in-out infinite;
+    animation-delay: var(--delay, 0s);
+  }
+  @keyframes sway { 0%,100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+
+  .stem {
+    position: absolute; left: 27px; top: 30px;
+    width: 6px; bottom: 0; background: #4fa86a; border-radius: 3px;
+  }
+  .leaf {
+    position: absolute; top: 80px; width: 26px; height: 14px;
+    background: #5fc07c; border-radius: 0 100% 0 100%;
+  }
+  .leaf.l { left: 4px; transform: rotate(-20deg) scaleX(-1); }
+  .leaf.r { left: 32px; transform: rotate(-20deg); }
+
+  .bloom { position: absolute; top: 30px; left: 30px; width: 0; height: 0; }
+  .bloom span {
+    position: absolute; left: -11px; top: -32px;
+    width: 22px; height: 32px; border-radius: 50%;
+    background: var(--c, #ff7aa8);
+    transform-origin: 50% 100%;
+  }
+  .bloom span:nth-child(1) { transform: rotate(0deg); }
+  .bloom span:nth-child(2) { transform: rotate(72deg); }
+  .bloom span:nth-child(3) { transform: rotate(144deg); }
+  .bloom span:nth-child(4) { transform: rotate(216deg); }
+  .bloom span:nth-child(5) { transform: rotate(288deg); }
+  .bloom::after {
+    content: ""; position: absolute; left: -10px; top: -10px;
+    width: 20px; height: 20px; background: #ffd84d; border-radius: 50%;
+    box-shadow: 0 0 0 3px #fff3b0;
+  }
+
+  .ground {
+    position: relative; z-index: 2;
+    width: 100%; height: 40px;
+    background: linear-gradient(#7fd18f, #5fb872);
+  }
+
+  @media (max-width: 520px) {
+    .kittens { gap: 20px; }
+    .kitty { transform: scale(.8); }
+    .garden .flower:nth-child(n+6) { display: none; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- Floating hearts background -->
+  <div class="floating-hearts">
+    <span style="--x:5%;  --s:22px; --d:9s;  --delay:0s">♥</span>
+    <span style="--x:15%; --s:32px; --d:12s; --delay:2s">♥</span>
+    <span style="--x:25%; --s:18px; --d:8s;  --delay:5s">♥</span>
+    <span style="--x:35%; --s:28px; --d:11s; --delay:1s">♥</span>
+    <span style="--x:45%; --s:20px; --d:10s; --delay:6s">♥</span>
+    <span style="--x:55%; --s:36px; --d:13s; --delay:3s">♥</span>
+    <span style="--x:65%; --s:24px; --d:9s;  --delay:7s">♥</span>
+    <span style="--x:75%; --s:30px; --d:12s; --delay:4s">♥</span>
+    <span style="--x:85%; --s:20px; --d:8s;  --delay:2.5s">♥</span>
+    <span style="--x:92%; --s:26px; --d:11s; --delay:8s">♥</span>
+  </div>
+
+  <main>
+    <h1>To My Love</h1>
+
+    <div class="big-heart"></div>
+
+    <div class="card">
+      <p>I have the privilege of making you mad and angry all the time,<br>
+         but I love you more and more every day.</p>
+      <p class="sign">Forever yours ♥</p>
+    </div>
+
+    <div class="kittens">
+      <div class="kitty">
+        <div class="ear l"></div><div class="ear r"></div>
+        <div class="face">
+          <div class="eye l"></div><div class="eye r"></div>
+          <div class="nose"></div>
+          <div class="cheek l"></div><div class="cheek r"></div>
+          <div class="whisk l1"></div><div class="whisk l2"></div>
+          <div class="whisk r1"></div><div class="whisk r2"></div>
+        </div>
+        <div class="scarf"></div>
+      </div>
+
+      <div class="kitty grey">
+        <div class="ear l"></div><div class="ear r"></div>
+        <div class="face">
+          <div class="eye l"></div><div class="eye r"></div>
+          <div class="nose"></div>
+          <div class="cheek l"></div><div class="cheek r"></div>
+          <div class="whisk l1"></div><div class="whisk l2"></div>
+          <div class="whisk r1"></div><div class="whisk r2"></div>
+        </div>
+        <div class="scarf"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Flowers -->
+  <div class="garden">
+    <div class="flower" style="--c:#ff7aa8; --h:130px; --delay:0s">
+      <div class="stem"></div><div class="leaf l"></div><div class="leaf r"></div>
+      <div class="bloom"><span></span><span></span><span></span><span></span><span></span></div>
+    </div>
+    <div class="flower" style="--c:#ffffff; --h:170px; --delay:-.8s">
+      <div class="stem"></div><div class="leaf l"></div><div class="leaf r"></div>
+      <div class="bloom"><span></span><span></span><span></span><span></span><span></span></div>
+    </div>
+    <div class="flower" style="--c:#c9a4ff; --h:140px; --delay:-1.6s">
+      <div class="stem"></div><div class="leaf l"></div><div class="leaf r"></div>
+      <div class="bloom"><span></span><span></span><span></span><span></span><span></span></div>
+    </div>
+    <div class="flower" style="--c:#ff9a76; --h:180px; --delay:-2.4s">
+      <div class="stem"></div><div class="leaf l"></div><div class="leaf r"></div>
+      <div class="bloom"><span></span><span></span><span></span><span></span><span></span></div>
+    </div>
+    <div class="flower" style="--c:#ff5c8a; --h:150px; --delay:-3s">
+      <div class="stem"></div><div class="leaf l"></div><div class="leaf r"></div>
+      <div class="bloom"><span></span><span></span><span></span><span></span><span></span></div>
+    </div>
+    <div class="flower" style="--c:#ffd1e0; --h:125px; --delay:-1.2s">
+      <div class="stem"></div><div class="leaf l"></div><div class="leaf r"></div>
+      <div class="bloom"><span></span><span></span><span></span><span></span><span></span></div>
+    </div>
+    <div class="flower" style="--c:#b3d9ff; --h:165px; --delay:-2s">
+      <div class="stem"></div><div class="leaf l"></div><div class="leaf r"></div>
+      <div class="bloom"><span></span><span></span><span></span><span></span><span></span></div>
+    </div>
+  </div>
+  <div class="ground"></div>
+
+</body>
+</html>
